@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naveee's Personal AI Assistant</title>
+  <link rel="stylesheet" href="/static/style.css?v=6" />
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <div class="workspace-frame">
+    <div class="app-shell">
+      <div id="sidebarBackdrop" class="sidebar-backdrop hidden"></div>
+
+      <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+        <div class="sidebar-brand">
+          <div class="aurora-ring" aria-hidden="true"></div>
+          <div class="brand-name">Naveee's Personal<br />AI Assistant</div>
+        </div>
+
+        <button id="newChatBtn" class="new-chat-btn" type="button">
+          <span>+</span> New chat
+        </button>
+
+        <div class="sidebar-scroll">
+          <!-- Notes Section -->
+          <section class="sidebar-section" aria-label="Notes">
+            <div class="section-head">
+              <button type="button" id="openNotesBtn" class="section-link-btn">
+                <span class="sidebar-label">Notes</span>
+              </button>
+              <button type="button" id="newNoteBtn" class="mini-icon-btn" title="Create new note">+</button>
+            </div>
+            <div id="notesList" class="notes-list"></div>
+          </section>
+
+          <!-- To-Do List Section -->
+          <section class="sidebar-section" aria-label="To-Do List">
+            <div class="section-head">
+              <button type="button" id="openTodosBtn" class="section-link-btn">
+                <span class="sidebar-label">To-Do List</span>
+                <span id="todoCountBadge" class="count-badge">0</span>
+              </button>
+              <button type="button" id="addTodoShortcutBtn" class="mini-icon-btn" title="Open To-Do List Manager">+</button>
+            </div>
+            <div id="sidebarTodoPreview" class="sidebar-todo-preview"></div>
+          </section>
+
+          <!-- Recent Chats Section -->
+          <section class="sidebar-section" aria-label="Recent Chats">
+            <div class="section-head">
+              <span class="sidebar-label">Recent Chats</span>
+            </div>
+            <div id="sessionList" class="session-list"></div>
+          </section>
+        </div>
+      </aside>
+
+      <main class="chat-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle sidebar">
+              &#9776;
+            </button>
+            <div class="search-box">
+              <span class="search-icon">&#8981;</span>
+              <input
+                type="text"
+                id="chatSearchInput"
+                placeholder="Search chats..."
+                aria-label="Search recent chats"
+              />
+              <kbd class="kbd-badge">Ctrl K</kbd>
+            </div>
+
+            <div class="theme-toggle" role="group" aria-label="Theme mode">
+              <button type="button" id="lightThemeBtn" class="theme-btn active" title="Switch to Light Mode">
+                &#9728; Light
+              </button>
+              <button type="button" id="darkThemeBtn" class="theme-btn" title="Switch to Dark Mode">
+                &#9790; Dark
+              </button>
+            </div>
+          </div>
+
+          <div class="topbar-controls">
+            <select id="modelSelect" class="model-select" aria-label="Select model"></select>
+          </div>
+        </header>
+
+        <!-- Main Chat View -->
+        <div id="chatView" class="view-panel">
+          <section id="messagesContainer" class="messages-container">
+            <div id="welcomeView" class="welcome-view">
+              <div class="greeting-block">
+                <div class="greeting-muted">Hello, Naveee</div>
+                <h1 class="greeting-main">How can I help you?</h1>
+              </div>
+
+              <div class="workspaces-row">
+                <div class="workspace-pills" id="workspacePills">
+                  <button type="button" class="ws-pill active" data-ws="all">Personal</button>
+                  <button type="button" class="ws-pill" data-ws="research">Research</button>
+                  <button type="button" class="ws-pill" data-ws="productivity">Tasks &amp; Notes</button>
+                  <button type="button" class="ws-pill" data-ws="coding">Coding</button>
+                  <button type="button" class="ws-pill" data-ws="writing">Writing</button>
+                </div>
+              </div>
+
+              <div class="templates-panel">
+                <div class="templates-head">
+                  <span>Templates</span>
+                  <button type="button" id="focusComposerBtn" class="templates-plus" title="Start custom prompt">+</button>
+                </div>
+
+                <div class="template-grid" id="templateGrid">
+                  <button type="button" class="template-card" data-template="news" data-ws="all research">
+                    <span class="tpl-icon">&#127760;</span>
+                    <strong>Live AI News</strong>
+                    <span>Search &amp; summarize top AI headlines this week</span>
+                  </button>
+
+                  <button type="button" class="template-card" data-template="notes" data-ws="all productivity">
+                    <span class="tpl-icon">&#128221;</span>
+                    <strong>Create Local Note</strong>
+                    <span>Save a Markdown note right onto your laptop</span>
+                  </button>
+
+                  <button type="button" class="template-card" data-template="todos" data-ws="all productivity">
+                    <span class="tpl-icon">&#9745;</span>
+                    <strong>Manage To-Dos</strong>
+                    <span>Track personal tasks inside your local workspace</span>
+                  </button>
+
+                  <button type="button" class="template-card" data-template="coding" data-ws="all coding">
+                    <span class="tpl-icon">&#128187;</span>
+                    <strong>Code &amp; Learn</strong>
+                    <span>Understand Python agent loops &amp; tool calling</span>
+                  </button>
+
+                  <button type="button" class="template-card" data-template="wiki" data-ws="research">
+                    <span class="tpl-icon">&#128218;</span>
+                    <strong>Wikipedia Deep Dive</strong>
+                    <span>Research topics with instant summaries</span>
+                  </button>
+
+                  <button type="button" class="template-card" data-template="writing" data-ws="writing">
+                    <span class="tpl-icon">&#9998;</span>
+                    <strong>Draft &amp; Write</strong>
+                    <span>Polish docs, emails, and project summaries</span>
+                  </button>
+                </div>
+
+                <div id="templateSuggestionsBox" class="suggestions-box hidden">
+                  <div class="suggestions-head">
+                    <span id="suggestionsTitle">Suggestions</span>
+                    <button type="button" id="closeSuggestionsBtn" class="close-suggestions-btn">x</button>
+                  </div>
+                  <p class="suggestions-sub">Pick a suggestion to fill the box below, or type anything of your own:</p>
+                  <div id="suggestionsList" class="suggestions-list"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="composer-wrap">
+            <div id="attachmentChips" class="attachment-chips"></div>
+            <form id="chatForm" class="composer">
+              <input
+                type="file"
+                id="fileInput"
+                multiple
+                accept="image/*,.pdf,.txt,.md,.py,.js,.ts,.json,.csv,.html,.css"
+                hidden
+              />
+              <button type="button" id="attachBtn" class="icon-btn" title="Attach image, PDF, or text file">
+                +
+              </button>
+              <textarea
+                id="messageInput"
+                rows="1"
+                placeholder="What's on your mind Navee... Ask Anything"
+              ></textarea>
+              <button type="submit" id="sendBtn" class="send-btn">Go</button>
+            </form>
+          </footer>
+        </div>
+
+        <!-- Distraction-Free Notepad View -->
+        <section id="notepadView" class="notepad-view hidden" aria-label="Notepad editor">
+          <div class="notepad-toolbar">
+            <div class="notepad-left-actions">
+              <button type="button" id="backToChatFromNotesBtn" class="notepad-back-btn">
+                &larr; Back to Chat
+              </button>
+              <button type="button" id="newNoteToolbarBtn" class="notepad-action-btn">+ New Note</button>
+            </div>
+            <div class="notepad-actions">
+              <span id="noteSaveStatus" class="save-status">Saved</span>
+              <button type="button" id="copyNoteBtn" class="notepad-action-btn">Copy Text</button>
+              <button type="button" id="deleteNoteBtn" class="notepad-action-btn danger">Delete</button>
+            </div>
+          </div>
+
+          <div class="notepad-paper">
+            <input
+              type="text"
+              id="noteTitleInput"
+              class="notepad-title-input"
+              placeholder="Note title..."
+              aria-label="Note title"
+            />
+            <textarea
+              id="noteContentInput"
+              class="notepad-textarea"
+              placeholder="Start typing or paste anything here... Notes save automatically."
+              aria-label="Note content"
+            ></textarea>
+          </div>
+        </section>
+
+        <!-- Clean To-Do List / Task Manager View -->
+        <section id="todosView" class="todos-view hidden" aria-label="To-Do List Manager">
+          <div class="notepad-toolbar">
+            <div class="notepad-left-actions">
+              <button type="button" id="backToChatFromTodosBtn" class="notepad-back-btn">
+                &larr; Back to Chat
+              </button>
+              <h2 class="todos-heading">To-Do List</h2>
+            </div>
+            <span id="todosSummaryText" class="todos-summary">0 pending</span>
+          </div>
+
+          <div class="todos-workspace">
+            <form id="todoAddForm" class="todo-create-card">
+              <input
+                type="text"
+                id="todoTaskInput"
+                class="todo-create-input"
+                placeholder="Add a task or reminder..."
+                aria-label="New task"
+                required
+              />
+              <input
+                type="text"
+                id="todoReminderInput"
+                class="todo-reminder-input"
+                placeholder="Reminder (e.g. 5 PM)"
+                aria-label="Reminder time or note"
+              />
+              <button type="submit" class="todo-submit-btn">+ Add Task</button>
+            </form>
+
+            <div id="todoListContainer" class="todo-board"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=6"></script>
+</body>
+</html>
